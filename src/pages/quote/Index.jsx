@@ -22,6 +22,7 @@ import { getSalesmanRowClassName } from "@/utils/helperFunctions";
 
 const mapQuoteData = (quote) => {
   const stage = getQuoteStage(quote);
+  const discountVal = quote.discount_percentage != null ? parseFloat(quote.discount_percentage) : 0;
   return {
     id: quote.quote_id,
     srNumber: quote.quote_no,
@@ -38,6 +39,7 @@ const mapQuoteData = (quote) => {
     post_code: quote.post_code,
     linearFeet: quote.total_numerical_box,
     colors: quote.colors,
+    discount: `${isNaN(discountVal) ? 0 : discountVal}%`,
     total: `$${parseFloat(quote.main_total).toFixed(2)}`,
     status: stage.label,
     rawStatus: quote.status,
@@ -87,6 +89,7 @@ const Quote = () => {
   const ACCESSOR_TO_SORT_KEY = useMemo(() => ({
     srNumber: "quote_id",
     customerName: "customer_name",
+    discount: "discount",
     total: "total",
     date: "created_at",
     installationSchedule: "installation_date",
@@ -296,6 +299,15 @@ const Quote = () => {
       accessor: "colors",
       Cell: ({ cell: { value } }) => (
         <span className="text-sm text-gray-600 dark:text-gray-400">
+          {value}
+        </span>
+      ),
+    },
+    {
+      Header: "Discount",
+      accessor: "discount",
+      Cell: ({ cell: { value } }) => (
+        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
           {value}
         </span>
       ),

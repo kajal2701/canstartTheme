@@ -455,6 +455,18 @@ export default function QuoteView() {
           </div>
         )}
 
+        {/* Payment Notes */}
+        {quote.payment_notes && (
+          <div className="px-4 md:px-10 lg:px-14 mt-6 md:mt-8">
+            <h3 className="text-[#ee5d59] font-semibold text-lg md:text-xl mb-2">
+              Payment Notes :
+            </h3>
+            <p className="text-gray-600 text-sm md:text-base leading-relaxed whitespace-pre-wrap">
+              {quote.payment_notes}
+            </p>
+          </div>
+        )}
+
         {/* ✅ Common functions used here */}
         {renderReviews(reviewIdx, setReviewIdx)}
         {renderTermsAndPayment(

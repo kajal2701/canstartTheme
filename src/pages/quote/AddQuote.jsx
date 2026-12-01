@@ -68,6 +68,8 @@ const AddQuote = () => {
     setCustomerNotes,
     adminNotes,
     setAdminNotes,
+    paymentNotes,
+    setPaymentNotes,
 
     // Pricing
     totalLinearFeet,
@@ -418,6 +420,7 @@ const AddQuote = () => {
     formData.append("main_total", toCurrencyString(calculateMainTotal()));
     formData.append("notes", String(customerNotes || ""));
     formData.append("adminnotes", String(adminNotes || ""));
+    formData.append("payment_notes", String(paymentNotes || ""));
 
     const productPayload = (products || [])
       .filter((p) => Number(p.quantity) > 0)
@@ -720,7 +723,7 @@ const AddQuote = () => {
           </div>
 
           {/* ==================== NOTES ==================== */}
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <div>
               <label className="block text-sm font-medium mb-2">
                 Customer Notes
@@ -742,6 +745,18 @@ const AddQuote = () => {
                 rows={5}
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
+                className="w-full"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Payment Notes <span className="text-xs text-blue-500 font-normal">(Customer &amp; Admin)</span>
+              </label>
+              <Textarea
+                placeholder="Enter payment notes..."
+                rows={5}
+                value={paymentNotes}
+                onChange={(e) => setPaymentNotes(e.target.value)}
                 className="w-full"
               />
             </div>

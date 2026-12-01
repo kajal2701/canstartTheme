@@ -72,6 +72,8 @@ const EditQuote = () => {
     setCustomerNotes,
     adminNotes,
     setAdminNotes,
+    paymentNotes,
+    setPaymentNotes,
     discountPercent,
     setDiscountPercent,
     discountExcludesController,
@@ -243,6 +245,7 @@ const EditQuote = () => {
         // ── Notes & discount ──
         setCustomerNotes(quote.notes || "");
         setAdminNotes(quote.adminnotes || "");
+        setPaymentNotes(quote.payment_notes || "");
         setDiscountPercent(quote.discount_percentage || 0);
         setDiscountExcludesController(Boolean(quote.discount_excludes_controller));
 
@@ -524,6 +527,7 @@ const EditQuote = () => {
     formData.append("main_total", toCurrencyString(calculateMainTotal()));
     formData.append("notes", String(customerNotes || ""));
     formData.append("adminnotes", String(adminNotes || ""));
+    formData.append("payment_notes", String(paymentNotes || ""));
 
     // ── Products ──
     const productPayload = (products || [])
@@ -813,7 +817,7 @@ const EditQuote = () => {
             />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <div>
               <label className="block text-sm font-medium mb-2">
                 Customer Notes
@@ -835,6 +839,18 @@ const EditQuote = () => {
                 rows={5}
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
+                className="w-full"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Payment Notes <span className="text-xs text-blue-500 font-normal">(Customer &amp; Admin)</span>
+              </label>
+              <Textarea
+                placeholder="Enter payment notes..."
+                rows={5}
+                value={paymentNotes}
+                onChange={(e) => setPaymentNotes(e.target.value)}
                 className="w-full"
               />
             </div>

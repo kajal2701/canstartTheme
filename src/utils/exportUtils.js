@@ -15,6 +15,7 @@ export const exportQuotesToExcel = (data) => {
     "Post Code": item.post_code,
     "Linear Feet": item.linearFeet,
     "Colors": item.colors,
+    "Discount": item.discount,
     "Total": item.total,
     "Status": item.status,
     "Installation Date": item.installationSchedule,
@@ -36,6 +37,7 @@ export const exportQuotesToExcel = (data) => {
     { wch: 12 }, // Post Code
     { wch: 12 }, // Linear Feet
     { wch: 15 }, // Colors
+    { wch: 12 }, // Discount
     { wch: 12 }, // Total
     { wch: 30 }, // Status
     { wch: 20 }, // Installation Date

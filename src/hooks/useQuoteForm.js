@@ -61,6 +61,7 @@ export const useQuoteForm = () => {
   // Notes
   const [customerNotes, setCustomerNotes] = useState("");
   const [adminNotes, setAdminNotes] = useState("");
+  const [paymentNotes, setPaymentNotes] = useState("");
 
   // Pricing
   const [discountPercent, setDiscountPercent] = useState(0);
@@ -158,6 +159,8 @@ export const useQuoteForm = () => {
     setCustomerNotes,
     adminNotes,
     setAdminNotes,
+    paymentNotes,
+    setPaymentNotes,
 
     // Pricing
     totalLinearFeet,

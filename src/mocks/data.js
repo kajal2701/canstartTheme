@@ -83,6 +83,13 @@ export const menuItems = [
     roles: [1], // admin only
   },
   {
+    title: "Pending Payments",
+    isHide: true,
+    icon: "ph:clock-countdown",
+    link: "pending-payments",
+    roles: [1, 4], // admin + sales
+  },
+  {
     title: "Inventory",
     isHide: true,
     icon: "ph:package",

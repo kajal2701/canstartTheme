@@ -66,6 +66,7 @@ const AddProduct = lazyRetry(() => import("./pages/product/AddProduct"));
 const EditProduct = lazyRetry(() => import("./pages/product/EditProduct"));
 const Invoice = lazyRetry(() => import("./pages/invoice/Index"));
 const InvoiceView = lazyRetry(() => import("./pages/invoice/InvoiceView"));
+const PendingPaymentList = lazyRetry(() => import("./pages/invoice/PendingPaymentList"));
 
 // Leads Module
 const ManageLeads = lazyRetry(() => import("./pages/lead/ManageLeads"));
@@ -307,7 +308,15 @@ function App() {
                   <Invoice />
                 </ProtectedRoute>
               }
+            />
 
+            <Route
+              path="pending-payments"
+              element={
+                <ProtectedRoute allowedRoles={SALES_AND_ADMIN}>
+                  <PendingPaymentList />
+                </ProtectedRoute>
+              }
             />
 
 
