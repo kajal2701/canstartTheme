@@ -50,6 +50,7 @@ const PendingPaymentList = () => {
   const userId = useSelector((state) => state.auth.user?.user_id ?? "");
   const role = useSelector((state) => state.auth.user?.role ?? "");
   const [rows, setRows] = useState([]);
+  const [salesmanFilter, setSalesmanFilter] = useState("all");
   const [loading, setLoading] = useState(false);
   const [sendingId, setSendingId] = useState(null);
   const [noteModal, setNoteModal] = useState(CLOSED_NOTE_MODAL);
@@ -233,14 +234,40 @@ const PendingPaymentList = () => {
     };
   }, [userId, role]);
 
+  const uniqueSalesmen = useMemo(
+    () => [...new Set(rows.map((r) => r.salesman).filter((s) => s && s !== "-"))].sort(),
+    [rows]
+  );
+
+  const filteredRows = useMemo(() => {
+    if (salesmanFilter === "all") return rows;
+    return rows.filter((r) => r.salesman === salesmanFilter);
+  }, [rows, salesmanFilter]);
+
+  const salesmanFilterDropdown = (
+    <select
+      className="text-sm border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 outline-none"
+      value={salesmanFilter}
+      onChange={(e) => setSalesmanFilter(e.target.value)}
+    >
+      <option value="all">All Salesmen</option>
+      {uniqueSalesmen.map((s) => (
+        <option key={s} value={s}>
+          {s}
+        </option>
+      ))}
+    </select>
+  );
+
   return (
     <>
       <DataTable
         title="Pending Payment List"
         columns={columns}
-        data={rows}
+        data={filteredRows}
         loading={loading}
         initialPageSize={10}
+        rightHeaderContent={salesmanFilterDropdown}
         getRowClassName={getSalesmanRowClassName}
       />
 
