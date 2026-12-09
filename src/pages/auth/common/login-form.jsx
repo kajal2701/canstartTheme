@@ -10,6 +10,8 @@ import { setUser } from "@/store/auth/authSlice";
 import { loginApi } from "../../../services/authService";
 import Checkbox from "@/components/ui/Checkbox";
 import Button from "@/components/ui/Button";
+import { FieldError, InputWithIcon, inputClass } from "./auth-fields";
+import TwoFaForm from "./two-fa-form";
 
 const schema = yup.object({
   email: yup
@@ -25,35 +27,12 @@ const schema = yup.object({
     .required("Password is required"),
 });
 
-// Reusable field error message
-const FieldError = ({ message }) => (
-  <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
-    <Icon icon="mdi:alert-circle-outline" width="13" />
-    {message}
-  </p>
-);
-
-// Reusable input wrapper with left icon
-const InputWithIcon = ({ icon, children }) => (
-  <div className="relative">
-    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-      <Icon icon={icon} width="18" height="18" />
-    </span>
-    {children}
-  </div>
-);
-
-const inputClass = (hasError) =>
-  `w-full border rounded-lg py-2.5 text-sm outline-none transition focus:ring-2 ${
-    hasError
-      ? "border-red-500 focus:ring-red-200"
-      : "border-gray-300 focus:border-[#fa896b] focus:ring-[#fa896b]/20"
-  }`;
-
 const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [twoFaState, setTwoFaState] = useState(null); // { tempToken, maskedEmail }
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -70,6 +49,16 @@ const LoginForm = () => {
     try {
       setIsLoading(true);
       const result = await loginApi(email, password);
+
+      if (result.requires_2fa) {
+        setTwoFaState({
+          tempToken: result.temp_token,
+          maskedEmail: result.masked_email,
+        });
+        toast.info(result.message || "Verification code sent to your email.");
+        return;
+      }
+
       dispatch(setUser(result.data));
       toast.success("Login Successful");
       navigate("/dashboard");
@@ -79,6 +68,16 @@ const LoginForm = () => {
       setIsLoading(false);
     }
   };
+
+  if (twoFaState) {
+    return (
+      <TwoFaForm
+        tempToken={twoFaState.tempToken}
+        maskedEmail={twoFaState.maskedEmail}
+        onBack={() => setTwoFaState(null)}
+      />
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">

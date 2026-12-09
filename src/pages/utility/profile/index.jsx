@@ -6,28 +6,30 @@ import Textinput from "@/components/ui/Textinput";
 import { useSelector } from "react-redux";
 import { mapUserRole } from "@/utils/mappers";
 import { getUserInitials } from "@/components/partials/header/Tools/Profile";
+import TwoFactorAuthTab from "./TwoFactorAuthTab";
 
 const ProfilePage = () => {
   const user = useSelector((state) => state.auth.user);
 
   // Form state
   const [formData, setFormData] = useState({
-    firstName: user?.fname || '',
-    lastName: user?.lname || '',
-    email: user?.email || '',
-    role: mapUserRole(user?.role) || '',
+    firstName: user?.fname || "",
+    lastName: user?.lname || "",
+    email: user?.email || "",
+    role: mapUserRole(user?.role) || "",
   });
 
   const handleInputChange = (field, value) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
+
   const tabs = [
     { icon: "ph:user-circle", label: "Account" },
     { icon: "ph:lock-key", label: "Change Password" },
-
+    { icon: "ph:shield-check", label: "Two-Factor Auth" },
   ];
   const [selectedTab, setSelectedTab] = useState(tabs[0]);
 
@@ -48,7 +50,7 @@ const ProfilePage = () => {
                     <span className=" truncate w-full block">
                       {user?.fname && user?.lname
                         ? `${user.fname} ${user.lname}`
-                        : user?.name || 'User'}
+                        : user?.name || "User"}
                     </span>
                     <span className="block font-light text-xs">
                       {mapUserRole(user?.role)}
@@ -62,9 +64,10 @@ const ProfilePage = () => {
                   <li
                     key={item.label}
                     className={`
-                      ${item.label === selectedTab.label
-                        ? "bg-primary text-white"
-                        : ""
+                      ${
+                        item.label === selectedTab.label
+                          ? "bg-primary text-white"
+                          : ""
                       }
                         flex space-x-3 rtl:space-x-reverse px-3 py-2 rounded-md hover:bg-primary hover:text-white capitalize  cursor-pointer`}
                     onClick={() => setSelectedTab(item)}
@@ -81,7 +84,6 @@ const ProfilePage = () => {
           <div className="lg:col-span-9 col-span-12 space-y-5">
             {selectedTab && selectedTab.label === "Account" && (
               <div className="space-y-6">
-
                 <Card title="Personal Details">
                   <div className="space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -91,7 +93,9 @@ const ProfilePage = () => {
                         placeholder="First Name"
                         id="first_name"
                         value={formData.firstName}
-                        onChange={(e) => handleInputChange('firstName', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("firstName", e.target.value)
+                        }
                       />
                       <Textinput
                         label="Last Name"
@@ -99,7 +103,9 @@ const ProfilePage = () => {
                         placeholder="Last Name"
                         id="last_name"
                         value={formData.lastName}
-                        onChange={(e) => handleInputChange('lastName', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("lastName", e.target.value)
+                        }
                       />
                       <Textinput
                         label="Email"
@@ -107,7 +113,9 @@ const ProfilePage = () => {
                         placeholder="info@example.com"
                         id="email"
                         value={formData.email}
-                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("email", e.target.value)
+                        }
                       />
                       <Textinput
                         label="Role"
@@ -127,10 +135,9 @@ const ProfilePage = () => {
                 </Card>
               </div>
             )}
+
             {selectedTab && selectedTab.label === "Change Password" && (
               <div className="space-y-6">
-
-
                 <Card title="Change Password">
                   <div className="space-y-5">
                     <Textinput
@@ -160,11 +167,12 @@ const ProfilePage = () => {
                     <Button text="Cancel" className="btn-outline-primary" />
                   </div>
                 </Card>
-
-
               </div>
             )}
 
+            {selectedTab && selectedTab.label === "Two-Factor Auth" && (
+              <TwoFactorAuthTab />
+            )}
           </div>
         </div>
       </div>
